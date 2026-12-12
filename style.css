@@ -1,4 +1,3 @@
-
 /* layout: single column of colour bands, card grids inside */
 :root{--green:#005f20;--deep:#00451a;--yellow:#ffe300;--cream:#f6f8ec;--white:#fff;--ink:#17301f;
 --head:'Baloo 2',system-ui,sans-serif;--text:'Hind',system-ui,sans-serif;color-scheme:light}
@@ -65,3 +64,27 @@ header nav a{padding:13px 20px;border-top:1px solid #dde5cf}
 header nav a[aria-current]{background:var(--yellow);text-decoration:none}
 }
 .menu:focus-visible{outline:3px solid var(--yellow)}
+
+/* ===== New menu bar ===== */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;border-top:4px solid var(--green);box-shadow:0 2px 14px #00451a1f}
+header .in{position:relative;flex-wrap:nowrap;padding-block:10px}
+header img{width:200px}
+header nav{display:flex;flex-wrap:nowrap;gap:4px}
+header nav a{padding:8px 14px;border-radius:99px;white-space:nowrap;font-size:16px;text-decoration:none;transition:background .2s,color .2s}
+header nav a:hover{background:var(--cream);text-decoration:none}
+header nav a[aria-current]{background:var(--green);color:var(--white);text-decoration:none}
+header nav a[href="contact.html"]{background:var(--yellow);color:var(--green);margin-left:8px}
+header nav a[href="contact.html"][aria-current]{background:var(--green);color:var(--white)}
+.menu{display:none}
+
+@media (max-width:960px){
+header img{width:min(190px,58vw)}
+.menu{display:flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:var(--green);font-size:0;cursor:pointer}
+.menu::before{content:"";width:22px;height:2px;border-radius:2px;background:#fff;box-shadow:0 -7px #fff,0 7px #fff}
+.menu[aria-expanded="true"]::before{content:"\00d7";width:auto;height:auto;background:none;box-shadow:none;color:#fff;font:400 32px/1 Arial,sans-serif}
+header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:4px;padding:10px 16px 16px;background:var(--white);border:0;border-top:1px solid #dde5cf;border-radius:0 0 18px 18px;box-shadow:0 18px 30px #00451a33;max-height:calc(100vh - 90px);overflow-y:auto}
+header nav.open{display:flex}
+header nav a{padding:11px 16px;border:0;border-radius:12px;font-size:17px}
+header nav a[aria-current]{background:var(--green);color:var(--white)}
+header nav a[href="contact.html"]{margin:6px 0 0;text-align:center}
+}
